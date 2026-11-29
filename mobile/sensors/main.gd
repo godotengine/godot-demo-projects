@@ -36,10 +36,12 @@ func calc_north(p_grav: Vector3, p_mag: Vector3) -> Vector3:
 	# Always use normalized vectors!
 	p_grav = p_grav.normalized()
 
-	# Calculate east (or is it west) by getting our cross product.
+	# Calculate east by getting our cross product.
 	# The cross product of two normalized vectors returns a vector that
-	# is perpendicular to our two vectors.
-	var east := p_grav.cross(p_mag.normalized()).normalized()
+	# is perpendicular to our two vectors. The order matters: crossing
+	# the magnetic field with gravity gives east, while the reverse
+	# order gives west and makes the north arrow point south.
+	var east := p_mag.normalized().cross(p_grav).normalized()
 
 	# Cross again to get our horizon-aligned north.
 	return east.cross(p_grav).normalized()
@@ -56,7 +58,9 @@ func orientate_by_mag_and_grav(p_mag: Vector3, p_grav: Vector3) -> Basis:
 	rotate.y = -p_grav.normalized()
 
 	# Cross products with our magnetic north gives an aligned east (or west, I always forget).
-	rotate.x = rotate.y.cross(p_mag)
+	# Keep the same cross-product order as calc_north() so the cube and the
+	# north arrow agree on which way north is.
+	rotate.x = p_mag.cross(rotate.y)
 
 	# And cross product again and we get our aligned north completing our matrix.
 	rotate.z = rotate.x.cross(rotate.y)
