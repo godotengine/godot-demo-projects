@@ -19,7 +19,7 @@ func _on_record_button_pressed() -> void:
 		$PlayButton.disabled = false
 		$SaveButton.disabled = false
 		effect.set_recording_active(false)
-		recording.set_mix_rate(mix_rate)
+		mix_rate = recording.mix_rate
 		recording.set_format(format)
 		recording.set_stereo(stereo)
 		$RecordButton.text = "Record"
