@@ -1,7 +1,6 @@
 @tool
 extends EditorPlugin
 
-
 const MainPanel = preload("res://addons/node25d/main_screen/main_screen_25d.tscn")
 
 var main_panel_instance: VBoxContainer
@@ -16,6 +15,7 @@ func _enter_tree() -> void:
 
 	# Hide the main panel.
 	_make_visible(false)
+	
 	# When this plugin node enters tree, add the custom types.
 	add_custom_type("Node25D", "Node2D", preload("node_25d.gd"), preload("icons/node_25d_icon.png"))
 	add_custom_type("YSort25D", "Node", preload("y_sort_25d.gd"), preload("icons/y_sort_25d_icon.png"))
@@ -25,6 +25,7 @@ func _enter_tree() -> void:
 func _exit_tree() -> void:
 	if main_panel_instance:
 		main_panel_instance.queue_free()
+		
 	# When the plugin node exits the tree, remove the custom types.
 	remove_custom_type("ShadowMath25D")
 	remove_custom_type("YSort25D")

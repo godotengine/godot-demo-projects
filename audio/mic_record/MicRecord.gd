@@ -19,7 +19,7 @@ func _on_record_button_pressed() -> void:
 		$PlayButton.disabled = false
 		$SaveButton.disabled = false
 		effect.set_recording_active(false)
-		recording.set_mix_rate(mix_rate)
+		mix_rate = recording.mix_rate
 		recording.set_format(format)
 		recording.set_stereo(stereo)
 		$RecordButton.text = "Record"
@@ -96,4 +96,3 @@ func _on_stereo_check_button_toggled(button_pressed: bool) -> void:
 
 func _on_open_user_folder_button_pressed() -> void:
 	OS.shell_open(ProjectSettings.globalize_path("user://"))
-

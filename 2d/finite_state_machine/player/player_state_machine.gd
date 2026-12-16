@@ -1,6 +1,6 @@
 extends "res://state_machine/state_machine.gd"
 
-var PLAYER_STATE = preload("res://player/player_state.gd").PLAYER_STATE
+const PLAYER_STATE: Dictionary[StringName, StringName] = preload("res://player/player_state.gd").PLAYER_STATE
 
 @onready var idle: Node = $Idle
 @onready var move: Node = $Move
@@ -24,8 +24,11 @@ func _change_state(state_name: String) -> void:
 		return
 	if state_name in [PLAYER_STATE.stagger, PLAYER_STATE.jump, PLAYER_STATE.attack]:
 		states_stack.push_front(states_map[state_name])
-	if state_name == PLAYER_STATE.jump and current_state == move:
-		jump.initialize(move.speed, move.velocity)
+	if state_name == PLAYER_STATE.jump:
+		if current_state == move:
+			jump.initialize(move.speed, move.velocity)
+		else:
+			jump.initialize(0.0, Vector2())
 
 	super._change_state(state_name)
 

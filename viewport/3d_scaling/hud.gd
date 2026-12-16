@@ -22,7 +22,7 @@ func _unhandled_input(input_event: InputEvent) -> void:
 		viewport.scaling_3d_scale = 1.0 / scale_factor
 		scale_label.text = "Scale: %3.0f%%" % (100.0 / scale_factor)
 
-	if input_event.is_action_pressed(&"toggle_filtering"):
+	if input_event.is_action_pressed(&"cycle_filtering"):
 		filter_mode = wrapi(filter_mode + 1, Viewport.SCALING_3D_MODE_BILINEAR, Viewport.SCALING_3D_MODE_MAX) as Viewport.Scaling3DMode
 		viewport.scaling_3d_mode = filter_mode
 		filter_label.text = (
@@ -31,4 +31,5 @@ func _unhandled_input(input_event: InputEvent) -> void:
 						.replace("3d", "3D")
 						.replace("Mode", "Mode:")
 						.replace("Fsr", "FSR")
+						.replace("Metalfx", "MetalFX")
 			)
