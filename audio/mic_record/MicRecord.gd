@@ -19,7 +19,20 @@ func _on_record_button_pressed() -> void:
 		$PlayButton.disabled = false
 		$SaveButton.disabled = false
 		effect.set_recording_active(false)
-		recording.set_mix_rate(mix_rate)
+		mix_rate = recording.mix_rate
+		match mix_rate:
+			11025:
+				$MixRateOptionButton.selected = 0
+			16000:
+				$MixRateOptionButton.selected = 1
+			22050:
+				$MixRateOptionButton.selected = 2
+			32000:
+				$MixRateOptionButton.selected = 3
+			44100:
+				$MixRateOptionButton.selected = 4
+			48000:
+				$MixRateOptionButton.selected = 5
 		recording.set_format(format)
 		recording.set_stereo(stereo)
 		$RecordButton.text = "Record"
