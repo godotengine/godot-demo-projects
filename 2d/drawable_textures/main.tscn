@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c4wt6ace7hycd" path="res://main.gd" id="1_0r6n5"]
 [ext_resource type="Texture2D" uid="uid://benqgsmkfgje5" path="res://icon_brush.svg" id="2_0xm2m"]
+[ext_resource type="Script" path="res://preview_rotation.gd" id="3_rotation"]
 
 [sub_resource type="DrawableTexture2D" id="DrawableTexture2D_klhbv"]
 
@@ -147,6 +148,30 @@ anisotropic_filtering_level = 4
 size = Vector2i(689, 648)
 render_target_update_mode = 4
 
+[node name="PreviewRotation" type="Control" parent="HBox/SubViewportContainer/SubViewport" node_paths=PackedStringArray("cube", "sphere")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_rotation")
+cube = NodePath("../Cube")
+sphere = NodePath("../Sphere")
+
+[node name="Hint" type="Label" parent="HBox/SubViewportContainer/SubViewport/PreviewRotation"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -35.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+text = "Left drag: Rotate preview"
+horizontal_alignment = 1
+
 [node name="ButtonsHBox" type="HBoxContainer" parent="HBox/SubViewportContainer/SubViewport" unique_id=1519929340]
 anchors_preset = 10
 anchor_right = 1.0
@@ -162,6 +187,11 @@ text = "Cube"
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Sphere"
+
+[node name="ResetViewButton" type="Button" parent="HBox/SubViewportContainer/SubViewport/ButtonsHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Reset View"
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="HBox/SubViewportContainer/SubViewport" unique_id=125079681]
 transform = Transform3D(-0.38675436, -0.79335403, -0.4701179, 0.41424805, -0.6049208, 0.680051, -0.8239052, 0.068267316, 0.562601, 0, 0, 0)
@@ -188,3 +218,4 @@ environment = SubResource("Environment_h2yge")
 [connection signal="value_changed" from="HBox/DrawingPanel/VBoxContainer/SizeHSlider" to="." method="_on_size_h_slider_value_changed"]
 [connection signal="pressed" from="HBox/SubViewportContainer/SubViewport/ButtonsHBox/CubeButton" to="." method="_on_cube_button_pressed"]
 [connection signal="pressed" from="HBox/SubViewportContainer/SubViewport/ButtonsHBox/SphereButton" to="." method="_on_sphere_button_pressed"]
+[connection signal="pressed" from="HBox/SubViewportContainer/SubViewport/ButtonsHBox/ResetViewButton" to="HBox/SubViewportContainer/SubViewport/PreviewRotation" method="reset_view"]
